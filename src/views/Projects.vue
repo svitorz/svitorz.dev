@@ -1,24 +1,20 @@
 <script setup>
+import ExternalLink from "@/components/ExternalLink.vue";
+import RepoList from "@/components/RepoList.vue";
 import { repos } from "@/data/repos.js";
+import { useI18n } from "@/i18n/index.js";
+
+const { t } = useI18n();
 </script>
 
 <template>
-  <div>
+  <div class="subpage">
     <header class="page-hero">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> projetos · GitHub</p>
-      <h1 class="page-title">Projetos<em>.</em></h1>
-      <p class="lead">Repositórios públicos que guardam o que estou estudando e construindo.</p>
-      <div class="link-row"><RouterLink class="text-link" to="/">← voltar ao início</RouterLink></div>
+      <h1 class="page-title">{{ t.projects.title }}</h1>
+      <p class="lead">{{ t.projects.intro }}</p>
+      <p><ExternalLink class="text-link" href="https://github.com/svitorz?tab=repositories">github.com/svitorz</ExternalLink></p>
     </header>
 
-    <ul class="repo-grid">
-      <li v-for="repo in repos" :key="repo.name">
-        <article class="repo-card">
-          <p v-if="repo.language" class="repo-lang"><span class="lang-dot" :style="{ backgroundColor: repo.language.color }" aria-hidden="true"></span>{{ repo.language.name }}</p>
-          <h2 class="repo-name"><a :href="repo.url" target="_blank" rel="noreferrer">{{ repo.name }} <span aria-hidden="true">↗</span></a></h2>
-          <p v-if="repo.description" class="repo-desc">{{ repo.description }}</p>
-        </article>
-      </li>
-    </ul>
+    <RepoList :repos="repos" :heading-level="2" />
   </div>
 </template>

@@ -1,33 +1,21 @@
 <script setup>
+import ArticleList from "@/components/ArticleList.vue";
+import ExternalLink from "@/components/ExternalLink.vue";
 import { articles } from "@/data/articles.js";
+import { useI18n } from "@/i18n/index.js";
 
-const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
-  day: "2-digit",
-  month: "short",
-  year: "numeric",
-});
-
-// Datas ISO sem hora são lidas como UTC; forçar o horário local evita "um dia antes".
-const formatDate = (iso) => dateFormatter.format(new Date(`${iso}T00:00:00`));
+const { t } = useI18n();
 </script>
 
 <template>
-  <div>
+  <div class="subpage">
     <header class="page-hero">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> textos · DEV Community</p>
-      <h1 class="page-title">Textos<em>.</em></h1>
-      <p class="lead">Artigos sobre desenvolvimento, tecnologia e as perguntas que aparecem enquanto um software é construído.</p>
-      <div class="link-row">
-        <RouterLink class="text-link" to="/">← voltar ao início</RouterLink>
-        <a class="text-link" href="https://dev.to/svitorz" target="_blank" rel="noreferrer">Perfil no DEV <span aria-hidden="true">↗</span></a>
-      </div>
+      <h1 class="page-title">{{ t.writing.title }}</h1>
+      <p class="lead">{{ t.writing.intro }}</p>
+      <p v-if="t.writing.languageNote" class="note">{{ t.writing.languageNote }}</p>
+      <p><ExternalLink class="text-link" href="https://dev.to/svitorz">{{ t.writing.profile }}</ExternalLink></p>
     </header>
 
-    <ol class="article-list">
-      <li v-for="article in articles" :key="article.url" class="article-item">
-        <time class="article-meta" :datetime="article.publishedAt">{{ formatDate(article.publishedAt) }} · {{ article.readingTime }} min</time>
-        <a class="article-title" :href="article.url" target="_blank" rel="noreferrer">{{ article.title }} <span aria-hidden="true">↗</span></a>
-      </li>
-    </ol>
+    <ArticleList :articles="articles" :heading-level="2" />
   </div>
 </template>

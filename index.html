@@ -3,27 +3,47 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Aplica o tema antes da primeira pintura para não piscar claro no modo escuro.
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      } catch (e) {}
+    })();
+  </script>
+  <title>Vitor Souza — desenvolvedor de software</title>
+  <meta name="description"
+    content="Vitor Souza, desenvolvedor de software na Lumiun, estudante de Sistemas de Informação no IFSP e líder voluntário de um AWS Student Builder Group." />
   <link rel="icon" type="image/x-icon" href="/icon.ico" />
   <link rel="apple-touch-icon" href="/icon.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="Vitor Souza — desenvolvedor de software na Lumiun, estudante de Sistemas de Informação no IFSP e escritor no DEV Community." />
   <link rel="canonical" href="https://svitorz.dev/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://svitorz.dev/" />
+  <link rel="alternate" hreflang="en" href="https://svitorz.dev/en" />
+  <link rel="alternate" hreflang="x-default" href="https://svitorz.dev/" />
+  <meta name="color-scheme" content="light dark" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Vitor Souza — Software Developer" />
-  <meta property="og:description" content="Um espaço pessoal sobre software, sistemas e coisas que estou aprendendo." />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Vitor Souza — desenvolvedor de software" />
+  <meta property="og:description"
+    content="Vitor Souza, desenvolvedor de software na Lumiun, estudante de Sistemas de Informação no IFSP e líder voluntário de um AWS Student Builder Group." />
   <meta property="og:url" content="https://svitorz.dev/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Vitor Souza — Software Developer" />
+  <meta name="twitter:title" content="Vitor Souza — desenvolvedor de software" />
   <meta name="twitter:description"
-    content="Um espaço pessoal sobre software, sistemas e coisas que estou aprendendo." />
-  <title>Vitor Souza — Software Developer</title>
+    content="Desenvolvedor de software. Backend, APIs, DNS e infraestrutura." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112,300..600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" />
 </head>
 
 <body>
   <div id="app"></div>
   <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Person","name":"Vitor Souza","url":"https://svitorz.dev/","sameAs":["https://github.com/svitorz","https://dev.to/svitorz"],"jobTitle":"Software Developer Junior","worksFor":{"@type":"Organization","name":"Lumiun"}}
+      {"@context":"https://schema.org","@type":"Person","name":"Vitor Souza","url":"https://svitorz.dev/","sameAs":["https://github.com/svitorz","https://dev.to/svitorz","https://linkedin.com/in/svitorz"],"jobTitle":"Software Developer Junior","worksFor":{"@type":"Organization","name":"Lumiun"}}
     </script>
   <script type="module" src="/src/main.js"></script>
 </body>
