@@ -52,7 +52,7 @@ h1 em { color: var(--accent); font-style: normal; }
 .section-index a { transition: color .2s ease; }
 .section-index a:hover { color: var(--accent); }
 .content-column { min-width: 0; }
-.content-section { display: grid; grid-template-columns: 76px 1fr; gap: 28px; padding: 78px 0; border-bottom: 1px solid var(--line); }
+.content-section { display: grid; grid-template-columns: 76px 1fr; gap: 28px; padding: 78px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 40px; }
 .section-number { padding-top: 7px; color: var(--accent); }
 h2 { max-width: 580px; margin-bottom: 23px; font-size: clamp(1.8rem, 3.1vw, 3.05rem); line-height: 1.02; letter-spacing: -.065em; color: var(--ink); }
 h3 { margin-bottom: 8px; font-size: 18px; letter-spacing: -.035em; }
@@ -91,7 +91,11 @@ p { max-width: 610px; font-size: 15px; line-height: 1.8; color: var(--body); }
   .site-header { height: 78px; }
   .wordmark-mark { font-size: 12px; padding: 5px 8px 6px; }
   nav { gap: 13px; font-size: 9px; }
-  nav a:nth-child(3) { display: none; }
+  .nav-hide-mobile { display: none; }
+  .page-hero { padding: 64px 0 40px; }
+  .page-title { font-size: clamp(3rem, 16vw, 4.5rem); }
+  .article-item { grid-template-columns: 1fr; gap: 8px; }
+  .repo-grid { grid-template-columns: 1fr; }
   .intro { padding: 78px 0 88px; }
   h1 { font-size: clamp(4.5rem, 23vw, 7rem); }
   .intro-note p { font-size: 14px; }
@@ -142,3 +146,34 @@ body, .site-shell, h1, h2, h3, p, nav, .site-header, .wordmark-mark, .page-grid,
 nav span { line-height: 1; }
 .theme-toggle { border: 0; padding: 0 0 0 5px; background: transparent; color: var(--accent); cursor: pointer; font: 17px/1 'Manrope', sans-serif; }
 .theme-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+
+/* Páginas internas (/projects, /writing) */
+.page-hero { padding: 96px 0 56px; }
+.page-title { font-size: clamp(3.2rem, 8vw, 6rem); line-height: .9; letter-spacing: -.07em; margin-bottom: 22px; }
+.page-hero .lead { margin-bottom: 30px; }
+.link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 24px; }
+.link-row .text-link { margin-top: 0; }
+
+/* Cards de repositório */
+.repo-grid { list-style: none; margin: 0 0 96px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.repo-grid > li { display: flex; }
+.repo-card { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-raised); transition: border-color .2s ease, transform .2s ease; }
+.repo-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.repo-lang { display: flex; align-items: center; gap: 8px; margin: 0; font: 10px 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lang-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; }
+.repo-name { max-width: none; margin: 0; font-size: 18px; line-height: 1.25; letter-spacing: -.035em; }
+.repo-name a { transition: color .2s ease; }
+.repo-name a:hover { color: var(--accent); }
+.repo-name span { color: var(--accent-blue); font-size: 15px; }
+.repo-desc { margin: 0; font-size: 14px; line-height: 1.65; }
+
+/* Lista de artigos */
+.article-list { list-style: none; margin: 0 0 96px; padding: 0; max-width: 760px; border-top: 1px solid var(--line); }
+.article-item { display: grid; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.article-meta { font: 10px 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.article-title { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; color: var(--ink); transition: color .2s ease; }
+.article-title:hover { color: var(--accent); }
+.article-title span { color: var(--accent-blue); }
+
+/* Badge Credly */
+.credly-slot { min-height: 270px; margin-top: 28px; }
